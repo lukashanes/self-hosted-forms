@@ -1,8 +1,8 @@
-# Formulářový backend na vlastním hostingu
+# Self-Hosted Forms
 
 [English](README.md) · [Jak funguje](ARCHITECTURE.cs.md) · [Provoz](docs/OPERATIONS.md) · [Model hrozeb](THREAT_MODEL.md) · [Hlášení chyb zabezpečení](SECURITY.md)
 
-Otevřený backend pro formuláře na statických webech a v běžném HTML. Přijme poptávku z kontaktního formuláře, uloží ji do **vaší vlastní databáze**, odfiltruje spam a pošle e-mail týmu. Běží na **Cloudflare Workers** (D1, R2, Turnstile) nebo na **vlastním serveru** v Dockeru (Node.js, PostgreSQL, SMTP).
+Self-Hosted Forms je otevřený formulářový backend na vlastním hostingu pro statické weby a běžné HTML. Přijme poptávku z kontaktního formuláře, uloží ji do **vaší vlastní databáze**, odfiltruje spam a pošle e-mail týmu. Běží na **Cloudflare Workers** (D1, R2, Turnstile) nebo na **vlastním serveru** v Dockeru (Node.js, PostgreSQL, SMTP).
 
 Hodí se jako vlastní náhrada hostovaných služeb typu Formspree, Getform nebo Netlify Forms, když chcete mít data u sebe.
 

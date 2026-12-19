@@ -1,8 +1,8 @@
-# Self-hosted form backend
+# Self-Hosted Forms
 
 [How it works](ARCHITECTURE.md) · [Operations](docs/OPERATIONS.md) · [Threat model](THREAT_MODEL.md) · [Security reports](SECURITY.md) · [Česky](README.cs.md)
 
-An open-source form backend for static sites and plain HTML forms. It receives contact form submissions, stores them in **your own database**, filters spam and emails your team. Run it on **Cloudflare Workers** (D1, R2, Turnstile) or on **your own server** with Docker (Node.js, PostgreSQL, SMTP).
+Self-Hosted Forms is an open-source form backend for static sites and plain HTML forms. It receives contact form submissions, stores them in **your own database**, filters spam and emails your team. Run it on **Cloudflare Workers** (D1, R2, Turnstile) or on **your own server** with Docker (Node.js, PostgreSQL, SMTP).
 
 Use it when you want a self-hosted alternative to hosted form endpoints such as Formspree, Getform or Netlify Forms and need to keep the data.
 
