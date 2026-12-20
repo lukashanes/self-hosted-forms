@@ -61,4 +61,17 @@ curl http://127.0.0.1:8080/zdravi
 
 Expect `{"ok":true}`. Put a TLS proxy in front before exposing the service. Serve `brana.js` from your site. Configure `data-brana` with the full endpoint and match the form field names to the JSON. Even synthetic POST requests can queue real mail. Use isolated destinations.
 
+## Your own domain
+
+The backend does not depend on its hostname. Run it on a subdomain of the site it serves, for example `forms.example.com`.
+
+- **Cloudflare Worker.** The domain must be an active zone in the same Cloudflare account, and the hostname must not have a CNAME record yet. Add the route below to your Wrangler file and deploy. Cloudflare creates the DNS record and the certificate.
+- **Docker.** Point a DNS record for the subdomain at your TLS proxy and forward it to the loopback listener.
+
+```jsonc
+"routes": [{ "pattern": "forms.example.com", "custom_domain": true }]
+```
+
+Then set `data-brana` to `https://forms.example.com/s/{site}/{form}`. `hosts` in the site settings lists the websites that send the form, not this hostname. If the website sends a Content-Security-Policy, allow the hostname in `connect-src`. Rate limit `/s/` on this hostname at the edge.
+
 [Apache License 2.0](LICENSE) · [Governance](GOVERNANCE.md) · [Changes](CHANGELOG.md)
