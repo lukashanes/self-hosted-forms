@@ -11,7 +11,7 @@ Hodí se jako vlastní náhrada hostovaných služeb typu Formspree, Getform neb
 - Jedna instance a jedna databáze na web. Žádná telemetrie ani centrální služba.
 - České a anglické texty. Volitelný [klient](client/brana.js) bez závislostí spravuje ID podání, koncepty a opakování.
 
-> **Náhled.** Jádro pro Cloudflare Workers pochází ze soukromé instalace, která obsluhuje několik ostrých webů. Veřejné balení, verze pro server a nástroje na aktualizace mají skutečného provozu mnohem méně. Stabilní vydání zatím není.
+> **Stav.** Číslované vydání zatím není. Verze pro vlastní server (Docker, PostgreSQL) a nástroje na aktualizace jsou nejnovější části a ve skutečném provozu jsou vyzkoušené nejméně.
 
 ```text
 Formulář → POST /s/{web}/{formular} → kontrola původu, velikosti a polí → stav ověření

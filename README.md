@@ -11,7 +11,7 @@ Use it when you want a self-hosted alternative to hosted form endpoints such as 
 - One instance and one database per site. No telemetry, no central service.
 - Czech and English messages. The optional [browser client](client/brana.js) handles submission IDs, drafts and retries without dependencies.
 
-> **Preview.** The Cloudflare Worker core comes from a private deployment that serves several production sites. The public packaging, the server version and the update tooling have had far less real use. There is no stable release yet. Code identifiers are in Czech, see the [glossary](ARCHITECTURE.md#where-things-are-in-the-code).
+> **Status.** There is no numbered release yet. The server version (Docker, PostgreSQL) and the update tooling are the newest parts and the least tested in real use. Code identifiers are in Czech, see the [glossary](ARCHITECTURE.md#where-things-are-in-the-code).
 
 ```text
 HTML form → POST /s/{site}/{form} → origin, size and field checks → verification status
