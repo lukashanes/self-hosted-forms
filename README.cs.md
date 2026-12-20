@@ -1,8 +1,8 @@
-# Formulářový backend na vlastním hostingu
+# Self-Hosted Forms
 
 [English](README.md) · [Jak funguje](ARCHITECTURE.cs.md) · [Provoz](docs/OPERATIONS.md) · [Model hrozeb](THREAT_MODEL.md) · [Hlášení chyb zabezpečení](SECURITY.md)
 
-Otevřený backend pro formuláře na statických webech a v běžném HTML. Přijme poptávku z kontaktního formuláře, uloží ji do **vaší vlastní databáze**, odfiltruje spam a pošle e-mail týmu. Běží na **Cloudflare Workers** (D1, R2, Turnstile) nebo na **vlastním serveru** v Dockeru (Node.js, PostgreSQL, SMTP).
+Self-Hosted Forms je otevřený formulářový backend na vlastním hostingu pro statické weby a běžné HTML. Přijme poptávku z kontaktního formuláře, uloží ji do **vaší vlastní databáze**, odfiltruje spam a pošle e-mail týmu. Běží na **Cloudflare Workers** (D1, R2, Turnstile) nebo na **vlastním serveru** v Dockeru (Node.js, PostgreSQL, SMTP).
 
 Hodí se jako vlastní náhrada hostovaných služeb typu Formspree, Getform nebo Netlify Forms, když chcete mít data u sebe.
 
@@ -11,7 +11,7 @@ Hodí se jako vlastní náhrada hostovaných služeb typu Formspree, Getform neb
 - Jedna instance a jedna databáze na web. Žádná telemetrie ani centrální služba.
 - České a anglické texty. Volitelný [klient](client/brana.js) bez závislostí spravuje ID podání, koncepty a opakování.
 
-> **Náhled.** Jádro pro Cloudflare Workers pochází ze soukromé instalace, která obsluhuje několik ostrých webů. Veřejné balení, verze pro server a nástroje na aktualizace mají skutečného provozu mnohem méně. Stabilní vydání zatím není.
+> **Stav.** Číslované vydání zatím není. Verze pro vlastní server (Docker, PostgreSQL) a nástroje na aktualizace jsou nejnovější části a ve skutečném provozu jsou vyzkoušené nejméně.
 
 ```text
 Formulář → POST /s/{web}/{formular} → kontrola původu, velikosti a polí → stav ověření
@@ -60,5 +60,18 @@ curl http://127.0.0.1:8080/zdravi
 ```
 
 Očekávejte `{"ok":true}`. Odpověď potvrzuje jen živost procesu. Před zpřístupněním přidejte reverzní proxy s TLS. Skript `brana.js` podává váš web. Do `data-brana` vložte celou cílovou adresu a názvy polí slaďte s JSON. I zkušební POST může vyvolat skutečnou poštu. Příjemce izolujte.
+
+## Vlastní doména
+
+Backend na své adrese nezávisí. Pusťte ho na subdoméně webu, kterému slouží, například `forms.example.com`.
+
+- **Cloudflare Worker.** Doména musí být aktivní zóna ve stejném účtu Cloudflare a adresa ještě nesmí mít záznam CNAME. Do souboru Wrangleru přidejte trasu níže a nasaďte. Záznam DNS a certifikát vytvoří Cloudflare.
+- **Docker.** Záznam DNS subdomény nasměrujte na reverzní proxy s TLS a tu na místní službu.
+
+```jsonc
+"routes": [{ "pattern": "forms.example.com", "custom_domain": true }]
+```
+
+Do `data-brana` pak vložte `https://forms.example.com/s/{web}/{formulář}`. V `hosts` v nastavení webu jsou weby, které formulář odesílají, ne tato adresa. Když web posílá Content-Security-Policy, povolte adresu v `connect-src`. Na cestu `/s/` na této adrese nastavte limit požadavků už na okraji sítě.
 
 [Licence Apache 2.0](LICENSE) · [Správa projektu](GOVERNANCE.md) · [Změny](CHANGELOG.md)
